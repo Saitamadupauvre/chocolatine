@@ -33,6 +33,7 @@ jobs:
             while IFS=: read -r file line level type; do
                 echo "::error file=${file#./},line=$line,title=${level} coding style error::${type}"
             done < coding-style-reports.log
+            exit 1
           fi
 
   check_program_compilation:
