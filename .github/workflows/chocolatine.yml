@@ -15,7 +15,7 @@ env:
 
 jobs:
   check_coding_style:
-    if: startsWith(github.ref, 'ga-ignore-') != true && github.repository != ${{secrets.MIRROR_URL}}
+    if: startsWith(github.ref, 'ga-ignore-') != true && github.repository != '$MIRROR_URL'
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/epitech/coding-style-checker:latest
@@ -37,7 +37,7 @@ jobs:
           fi
 
   check_program_compilation:
-    if: startsWith(github.ref, 'ga-ignore-') != true
+    if: startsWith(github.ref, 'ga-ignore-') != true && github.repository != '$MIRROR_URL'
     needs: check_coding_style
     runs-on: ubuntu-latest
     container:
@@ -66,7 +66,7 @@ jobs:
           done
   
   run_tests:
-    if: startsWith(github.ref, 'ga-ignore-') != true
+    if: startsWith(github.ref, 'ga-ignore-') != true && github.repository != '$MIRROR_URL'
     needs: check_program_compilation
     runs-on: ubuntu-latest
     container:
