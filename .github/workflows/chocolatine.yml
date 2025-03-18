@@ -15,7 +15,7 @@ env:
 
 jobs:
   check_coding_style:
-    if: startsWith(github.ref, 'ga-ignore-')
+    if: startsWith(github.ref, 'ga-ignore-') != true
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/epitech/coding-style-checker:latest
@@ -36,7 +36,7 @@ jobs:
           fi
 
   check_program_compilation:
-    if: startsWith(github.ref, 'ga-ignore-')
+    if: startsWith(github.ref, 'ga-ignore-') != true
     needs: check_coding_style
     runs-on: ubuntu-latest
     container:
@@ -65,7 +65,7 @@ jobs:
           done
   
   run_tests:
-    if: startsWith(github.ref, 'ga-ignore-')
+    if: startsWith(github.ref, 'ga-ignore-') != true
     needs: check_program_compilation
     runs-on: ubuntu-latest
     container:
