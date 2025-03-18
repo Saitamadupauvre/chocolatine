@@ -15,7 +15,7 @@ env:
 
 jobs:
   check_coding_style:
-    if: startsWith(github.ref, 'ga-ignore-') != true
+    if: startsWith(github.ref, 'ga-ignore-') != true && github.repository != ${{secrets.MIRROR_URL}}
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/epitech/coding-style-checker:latest
