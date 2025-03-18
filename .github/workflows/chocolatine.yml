@@ -1,0 +1,76 @@
+name: pain-au-chocolat
+
+on:
+  push:
+    branches:
+      - '*'
+  pull_request:
+    branches:
+      - '*'
+
+env:
+  MIRROR_URL: ${{secrets.MIRROR_URL}}
+  GIT_SSH_PRIVATE_KEY: ${{secrets.GIT_SSH_PRIVATE_KEY}}
+  EXECUTABLES: "mysh"
+
+jobs:
+  check_coding_style:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/epitech/coding-style-checker:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Check coding-style
+        run: |
+          check.sh $(pwd) $(pwd)
+
+      - name: Display coding style errors
+        run: |
+          if [ -s coding-style-reports.log ]; then
+            while IFS=: read -r file line level type; do
+                echo "::error file=${file#./},line=$line,title=${level} coding style error::${type}"
+            done < coding-style-reports.log
+          fi
+
+  check_program_compilation:
+    runs-on: ubuntu-latest
+    container:
+      image: epitechcontent/epitest-docker:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: Compile the project
+        run: make
+        timeout-minutes: 2
+        continue-on-error: false
+      
+      - name: Clean the project
+        run: |
+          make clean
+        continue-on-error: false
+
+      - name: Check executables existance
+        run: |  
+          for file in $(echo "$EXECUTABLES" | tr ',' ' '); do
+            if [ ! -x "$file" ]; then
+              echo "::error file=$file::Executable '$file' is missing or not executable!"
+              exit 1
+            fi
+          done
+  
+  run_tests:
+    runs-on: ubuntu-latest
+    container:
+      image: epitechcontent/epitest-docker:latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v2
+
+      - name: make tests_run
+        run: |
+          make tests_run
+        timeout-minutes: 2
+        continue-on-error: true
