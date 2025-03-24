@@ -4,9 +4,13 @@ on:
   push:
     branches:
       - '*'
+    branches-ignore:
+      - 'ga-ignore-*'
   pull_request:
     branches:
       - '*'
+    branches-ignore:
+      - 'ga-ignore-*'
 
 env:
   MIRROR_URL: ${{secrets.MIRROR_URL}}
@@ -15,11 +19,18 @@ env:
 
 jobs:
   check_coding_style:
-    if: startsWith(github.ref, 'ga-ignore-') != true && github.repository != '$MIRROR_URL'
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/epitech/coding-style-checker:latest
     steps:
+      - name: Check Mirror repository
+        run: |
+          if [ "${{ github.repository }}" == "${{ secrets.MIRROR_URL }}" ]; then
+            echo "It's the mirror repository, stop every jobs.";
+            exit 0;
+          fi
+          echo
+
       - name: Checkout repository
         uses: actions/checkout@v2
 
@@ -37,12 +48,19 @@ jobs:
           fi
 
   check_program_compilation:
-    if: startsWith(github.ref, 'ga-ignore-') != true && github.repository != '$MIRROR_URL'
     needs: check_coding_style
     runs-on: ubuntu-latest
     container:
       image: epitechcontent/epitest-docker:latest
     steps:
+      - name: Check Mirror repository
+        run: |
+          if [ "${{ github.repository }}" == "${{ secrets.MIRROR_URL }}" ]; then
+            echo "It's the mirror repository, stop every jobs.";
+            exit 0;
+          fi
+          echo
+
       - name: Checkout repository
         uses: actions/checkout@v2
 
@@ -64,14 +82,21 @@ jobs:
               exit 1
             fi
           done
-  
+
   run_tests:
-    if: startsWith(github.ref, 'ga-ignore-') != true && github.repository != '$MIRROR_URL'
     needs: check_program_compilation
     runs-on: ubuntu-latest
     container:
       image: epitechcontent/epitest-docker:latest
     steps:
+      - name: Check Mirror repository
+        run: |
+          if [ "${{ github.repository }}" == "${{ secrets.MIRROR_URL }}" ]; then
+            echo "It's the mirror repository, stop every jobs.";
+            exit 0;
+          fi
+          echo
+
       - name: Checkout repository
         uses: actions/checkout@v2
 
@@ -80,3 +105,25 @@ jobs:
           make tests_run
         timeout-minutes: 2
         continue-on-error: true
+
+  push_to_mirror:
+    needs: run_tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Mirror repository
+        run: |
+          if [ "${{ github.repository }}" == "${{ secrets.MIRROR_URL }}" ]; then
+            echo "It's the mirror repository, stop every jobs.";
+            exit 0;
+          fi
+          echo
+
+      - name: Checkout repository
+        uses: actions/checkout@v2
+      
+      - uses: pixta-dev/repository-mirroring-action@v1
+        with:
+          target_repo_url:
+            ${{secrets.MIRROR_URL}}
+          ssh_private_key:
+            ${{secrets.GIT_SSH_PRIVATE_KEY}}
