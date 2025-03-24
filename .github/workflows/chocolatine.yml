@@ -2,13 +2,9 @@ name: pain-au-chocolat
 
 on:
   push:
-    branches:
-      - '*'
     branches-ignore:
       - 'ga-ignore-*'
   pull_request:
-    branches:
-      - '*'
     branches-ignore:
       - 'ga-ignore-*'
 
