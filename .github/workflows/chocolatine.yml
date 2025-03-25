@@ -118,7 +118,7 @@ jobs:
         uses: actions/checkout@v2
       
       - name: print
-        run: echo ${{ secrets.MIRROR_URL }}
+        run: echo "${{ secrets.MIRROR_URL }}"
       - uses: pixta-dev/repository-mirroring-action@v1
         with:
           target_repo_url:
