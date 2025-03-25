@@ -117,10 +117,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v2
 
-      - name: Debug - check secrets
+      - name: Test SSH connection to GitHub
         run: |
-          echo "Mirror URL: ${{ secrets.MIRROR_URL }}"
-          echo "Git SSH Private Key: ${{ secrets.GIT_SSH_PRIVATE_KEY }}
+          mkdir -p ~/.ssh
+          echo "${{ secrets.GIT_SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts
+          ssh -T git@github.com || echo "SSH connection failed"
+      
 
       - uses: pixta-dev/repository-mirroring-action@v1
         with:
