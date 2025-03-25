@@ -121,14 +121,6 @@ jobs:
           chmod 600 ~/.ssh/id_rsa
           ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts
 
-      - name: Check Mirror repository
-        run: |
-          if [ "${{ github.repository }}" == "${{ secrets.MIRROR_URL }}" ]; then
-            echo "It's the mirror repository, stop every jobs.";
-            exit 0;
-          fi
-          echo
-
       - name: Checkout repository
         uses: actions/checkout@v2
 
