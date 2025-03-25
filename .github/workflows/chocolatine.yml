@@ -116,9 +116,12 @@ jobs:
 
       - name: Checkout repository
         uses: actions/checkout@v2
-      
-      - name: print
-        run: echo "${{ secrets.MIRROR_URL }}"
+
+      - name: Debug - check secrets
+        run: |
+          echo "Mirror URL: ${{ secrets.MIRROR_URL }}"
+          echo "Git SSH Private Key: ${{ secrets.GIT_SSH_PRIVATE_KEY }}
+
       - uses: pixta-dev/repository-mirroring-action@v1
         with:
           target_repo_url:
