@@ -114,21 +114,26 @@ jobs:
           fi
           echo
 
-      - name: Checkout repository
-        uses: actions/checkout@v2
-
-      - name: Test SSH connection to GitHub
+      - name: Setup SSH key
         run: |
           mkdir -p ~/.ssh
           echo "${{ secrets.GIT_SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
           ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts
-          ssh -T git@github.com || echo "SSH connection failed"
-      
+
+      - name: Check Mirror repository
+        run: |
+          if [ "${{ github.repository }}" == "${{ secrets.MIRROR_URL }}" ]; then
+            echo "It's the mirror repository, stop every jobs.";
+            exit 0;
+          fi
+          echo
+
+      - name: Checkout repository
+        uses: actions/checkout@v2
 
       - uses: pixta-dev/repository-mirroring-action@v1
         with:
-          target_repo_url:
-            ${{secrets.MIRROR_URL}}
-          ssh_private_key:
-            ${{secrets.GIT_SSH_PRIVATE_KEY}}
+          target_repo_url: ${{ secrets.MIRROR_URL }}
+          ssh_private_key: ${{ secrets.GIT_SSH_PRIVATE_KEY }}
+  
