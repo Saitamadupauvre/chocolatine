@@ -28,7 +28,7 @@ jobs:
   #         echo
 
   #     - name: Checkout repository
-  #       uses: actions/checkout@v2
+  #       uses: actions/checkout@v4
 
   #     - name: Check coding-style
   #       run: |
@@ -58,7 +58,7 @@ jobs:
   #         echo
 
   #     - name: Checkout repository
-  #       uses: actions/checkout@v2
+  #       uses: actions/checkout@v4
 
   #     - name: Compile the project
   #       run: make
@@ -94,7 +94,7 @@ jobs:
   #         echo
 
   #     - name: Checkout repository
-  #       uses: actions/checkout@v2
+  #       uses: actions/checkout@v4
 
   #     - name: make tests_run
   #       run: |
@@ -117,15 +117,15 @@ jobs:
       - name: Setup SSH key
         run: |
           mkdir -p ~/.ssh
-          echo "${{ secrets.GIT_SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          echo "${{ vars.GIT_SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
           ssh-keyscan -t rsa github.com >> ~/.ssh/known_hosts
 
       - name: Checkout repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
 
       - uses: pixta-dev/repository-mirroring-action@v1
         with:
-          target_repo_url: ${{ secrets.MIRROR_URL }}
-          ssh_private_key: ${{ secrets.GIT_SSH_PRIVATE_KEY }}
+          target_repo_url: ${{ vars.MIRROR_URL }}
+          ssh_private_key: ${{ vars.GIT_SSH_PRIVATE_KEY }}
   
