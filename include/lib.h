@@ -16,7 +16,7 @@
     #include <stdbool.h>
     #include <stdarg.h>
 
-    //yooooooooo
+    //yoooooooooo
     #include <sys/types.h>
     #include <dirent.h>
     #include <sys/stat.h>
