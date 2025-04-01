@@ -129,6 +129,14 @@ jobs:
           git remote -v
           git status
 
+      - name: Add remote for mirror
+        run: |
+          git remote add mirror ${{ env.MIRROR_URL }}
+
+      - name: Push to mirror repository
+        run: |
+          git push --mirror mirror
+
       - uses: pixta-dev/repository-mirroring-action@v1
         with:
           target_repo_url: ${{ env.MIRROR_URL }}
