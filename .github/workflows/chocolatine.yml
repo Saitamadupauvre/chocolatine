@@ -12,6 +12,7 @@ env:
   MIRROR_URL: ${{secrets.MIRROR_URL}}
   GIT_SSH_PRIVATE_KEY: ${{secrets.GIT_SSH_PRIVATE_KEY}}
   EXECUTABLES: "mysh"
+  LIBRARIES: ""
 
 jobs:
   check_coding_style:
@@ -25,7 +26,6 @@ jobs:
             echo "It's the mirror repository, stop every jobs.";
             exit 0;
           fi
-          echo
 
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -55,7 +55,6 @@ jobs:
             echo "It's the mirror repository, stop every jobs.";
             exit 0;
           fi
-          echo
 
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -78,6 +77,12 @@ jobs:
               exit 1
             fi
           done
+          for file in $(echo "$LIBRARIES" | tr ',' ' '); do
+            if [ ! -x "$file" ]; then
+              echo "::error file=$file::Executable '$file' is missing or not executable!"
+              exit 1
+            fi
+          done
 
   run_tests:
     needs: check_program_compilation
@@ -91,7 +96,6 @@ jobs:
             echo "It's the mirror repository, stop every jobs.";
             exit 0;
           fi
-          echo
 
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -113,7 +117,6 @@ jobs:
             echo "It's the mirror repository, stop every jobs.";
             exit 0;
           fi
-          echo
 
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -122,4 +125,3 @@ jobs:
         with:
           target_repo_url: ${{ env.MIRROR_URL }}
           ssh_private_key: ${{ env.GIT_SSH_PRIVATE_KEY }}
-  

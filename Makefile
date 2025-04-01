@@ -38,7 +38,7 @@ re: fclean all
 tests_run: fclean $(NAME_TEST)
 	./$(NAME_TEST)
 	gcovr . --exclude tests/
-	gcovr . --exclude tests/ --txt-metric branch
+	gcovr . --exclude tests/ --branches
 
 $(NAME_TEST): CFLAGS += $(LDFLAGS)
 
