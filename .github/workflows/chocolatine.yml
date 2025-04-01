@@ -14,97 +14,98 @@ env:
   EXECUTABLES: "mysh"
 
 jobs:
-  # check_coding_style:
-  #   runs-on: ubuntu-latest
-  #   container:
-  #     image: ghcr.io/epitech/coding-style-checker:latest
-  #   steps:
-  #     - name: Check Mirror repository
-  #       run: |
-  #         if [ "${{ github.repository }}" == "${{ secrets.MIRROR_URL }}" ]; then
-  #           echo "It's the mirror repository, stop every jobs.";
-  #           exit 0;
-  #         fi
-  #         echo
+  check_coding_style:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/epitech/coding-style-checker:latest
+    steps:
+      - name: Check Mirror repository
+        run: |
+          if [ "${{ github.repository }}" == "${{ secrets.MIRROR_URL }}" ]; then
+            echo "It's the mirror repository, stop every jobs.";
+            exit 0;
+          fi
+          echo
 
-  #     - name: Checkout repository
-  #       uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  #     - name: Check coding-style
-  #       run: |
-  #         check.sh $(pwd) $(pwd)
+      - name: Check coding-style
+        run: |
+          check.sh $(pwd) $(pwd)
 
-  #     - name: Display coding style errors
-  #       run: |
-  #         if [ -s coding-style-reports.log ]; then
-  #           while IFS=: read -r file line level type; do
-  #               echo "::error file=${file#./},line=$line,title=${level} coding style error::${type}"
-  #           done < coding-style-reports.log
-  #           exit 1
-  #         fi
+      - name: Display coding style errors
+        run: |
+          if [ -s coding-style-reports.log ]; then
+            while IFS=: read -r file line level type; do
+                echo "::error file=${file#./},line=$line,title=${level} coding style error::${type}"
+            done < coding-style-reports.log
+            exit 1
+          fi
 
-  # check_program_compilation:
-  #   needs: check_coding_style
-  #   runs-on: ubuntu-latest
-  #   container:
-  #     image: epitechcontent/epitest-docker:latest
-  #   steps:
-  #     - name: Check Mirror repository
-  #       run: |
-  #         if [ "${{ github.repository }}" == "${{ secrets.MIRROR_URL }}" ]; then
-  #           echo "It's the mirror repository, stop every jobs.";
-  #           exit 0;
-  #         fi
-  #         echo
+  check_program_compilation:
+    needs: check_coding_style
+    runs-on: ubuntu-latest
+    container:
+      image: epitechcontent/epitest-docker:latest
+    steps:
+      - name: Check Mirror repository
+        run: |
+          if [ "${{ github.repository }}" == "${{ secrets.MIRROR_URL }}" ]; then
+            echo "It's the mirror repository, stop every jobs.";
+            exit 0;
+          fi
+          echo
 
-  #     - name: Checkout repository
-  #       uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  #     - name: Compile the project
-  #       run: make
-  #       timeout-minutes: 2
-  #       continue-on-error: false
+      - name: Compile the project
+        run: make
+        timeout-minutes: 2
+        continue-on-error: false
 
-  #     - name: Clean the project
-  #       run: |
-  #         make clean
-  #       continue-on-error: false
+      - name: Clean the project
+        run: |
+          make clean
+        continue-on-error: false
 
-  #     - name: Check executables existance
-  #       run: |  
-  #         for file in $(echo "$EXECUTABLES" | tr ',' ' '); do
-  #           if [ ! -x "$file" ]; then
-  #             echo "::error file=$file::Executable '$file' is missing or not executable!"
-  #             exit 1
-  #           fi
-  #         done
+      - name: Check executables existance
+        run: |  
+          for file in $(echo "$EXECUTABLES" | tr ',' ' '); do
+            if [ ! -x "$file" ]; then
+              echo "::error file=$file::Executable '$file' is missing or not executable!"
+              exit 1
+            fi
+          done
 
-  # run_tests:
-  #   needs: check_program_compilation
-  #   runs-on: ubuntu-latest
-  #   container:
-  #     image: epitechcontent/epitest-docker:latest
-  #   steps:
-  #     - name: Check Mirror repository
-  #       run: |
-  #         if [ "${{ github.repository }}" == "${{ secrets.MIRROR_URL }}" ]; then
-  #           echo "It's the mirror repository, stop every jobs.";
-  #           exit 0;
-  #         fi
-  #         echo
+  run_tests:
+    needs: check_program_compilation
+    runs-on: ubuntu-latest
+    container:
+      image: epitechcontent/epitest-docker:latest
+    steps:
+      - name: Check Mirror repository
+        run: |
+          if [ "${{ github.repository }}" == "${{ secrets.MIRROR_URL }}" ]; then
+            echo "It's the mirror repository, stop every jobs.";
+            exit 0;
+          fi
+          echo
 
-  #     - name: Checkout repository
-  #       uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  #     - name: make tests_run
-  #       run: |
-  #         make tests_run
-  #       timeout-minutes: 2
-  #       continue-on-error: true
+      - name: make tests_run
+        run: |
+          make tests_run
+        timeout-minutes: 2
+        continue-on-error: true
 
   push_to_mirror:
-    # needs: run_tests
+    needs: run_tests
     runs-on: ubuntu-latest
+    if: github.event_name == 'push'
     steps:
       - name: Check Mirror repository
         run: |
