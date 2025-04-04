@@ -24,11 +24,11 @@ jobs:
         run: |
           if [ -z "${{ secrets.MIRROR_URL }}" ]; then
             echo "MIRROR_URL is empty, skipping check.";
-            exit 0;
+            exit 1;
           fi
           if [ "${{ github.repository }}" == "${{ secrets.MIRROR_URL }}" ]; then
             echo "It's the mirror repository, stop every jobs.";
-            exit 0;
+            exit 1;
           fi
         continue-on-error: false
 
@@ -58,11 +58,11 @@ jobs:
         run: |
           if [ -z "${{ secrets.MIRROR_URL }}" ]; then
             echo "MIRROR_URL is empty, skipping check.";
-            exit 0;
+            exit 1;
           fi
           if [ "${{ github.repository }}" == "${{ secrets.MIRROR_URL }}" ]; then
             echo "It's the mirror repository, stop every jobs.";
-            exit 0;
+            exit 1;
           fi
         continue-on-error: false
 
@@ -104,11 +104,11 @@ jobs:
         run: |
           if [ -z "${{ secrets.MIRROR_URL }}" ]; then
             echo "MIRROR_URL is empty, skipping check.";
-            exit 0;
+            exit 1;
           fi
           if [ "${{ github.repository }}" == "${{ secrets.MIRROR_URL }}" ]; then
             echo "It's the mirror repository, stop every jobs.";
-            exit 0;
+            exit 1;
           fi
         continue-on-error: false
 
@@ -130,11 +130,11 @@ jobs:
         run: |
           if [ -z "${{ env.MIRROR_URL }}" ]; then
             echo "MIRROR_URL is empty, skipping check.";
-            exit 0;
+            exit 1;
           fi
           if [ "${{ github.repository }}" == "${{ env.MIRROR_URL }}" ]; then
             echo "It's the mirror repository, stop every jobs.";
-            exit 0;
+            exit 1;
           fi
         continue-on-error: false
 
